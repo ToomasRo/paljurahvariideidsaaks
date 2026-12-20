@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palju rahvariideid saaks Jaan Tallinn osta?</title>
+<meta name="description" content="Naljaleht: kui palju rahvarõivakomplekte saaks Jaan Tallinn osta? Ja kuidas aidata Labavälk päris rahvariietesse.">
+<meta property="og:title" content="Palju rahvariideid saaks Jaan Tallinn osta?">
+<meta property="og:description" content="Vastus on: väga palju. Aita Labavälk riidesse!">
+<meta property="og:image" content="assets/labavalk-logo.png">
+<link rel="icon" href="assets/labavalk-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b3122a; --red-dark:#7d0c1d; --black:#141414; --paper:#f7f2e8;
+    --gold:#e0ac25; --green:#2f6b3a; --muted:#5f574b;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0}
+  body{
+    background:var(--paper); color:var(--black);
+    font:17px/1.55 "Alegreya Sans", system-ui, sans-serif;
+    overflow-x:clip;
+  }
+  .belt{
+    height:26px;
+    background:repeating-linear-gradient(90deg,
+      var(--red) 0 14px, var(--black) 14px 18px, var(--gold) 18px 26px,
+      var(--black) 26px 30px, var(--red) 30px 44px, var(--paper) 44px 48px,
+      var(--green) 48px 56px, var(--paper) 56px 60px);
+    border-block:3px solid var(--black);
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,18px)}
+
+  .hero{background:var(--red);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+  h1{
+    font-family:Alegreya, Georgia, serif;font-weight:800;
+    font-size:clamp(32px,4.6vw,56px);line-height:1.05;margin:0;text-wrap:balance;
+  }
+  .answer{
+    background:var(--paper);color:var(--black);border:3px solid var(--black);
+    box-shadow:10px 10px 0 var(--black);padding:clamp(20px,3vw,32px);text-align:center;
+  }
+  .num{
+    display:block;font-family:Alegreya, Georgia, serif;font-weight:800;
+    font-size:clamp(52px,8vw,104px);line-height:1;color:var(--red);
+    font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap;
+  }
+  .unit{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:700;margin-top:10px}
+
+  .crowd{margin-top:clamp(28px,4vw,44px);height:clamp(70px,9vw,110px);overflow:hidden}
+  .crowd svg{display:block;width:100%;height:100%}
+
+  .facts{padding:clamp(36px,5vw,64px) 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .card{background:#fff;border:2px solid var(--black);padding:18px 20px;box-shadow:6px 6px 0 var(--red)}
+  .big{
+    font-family:Alegreya, Georgia, serif;font-weight:800;font-size:clamp(28px,2.8vw,36px);
+    line-height:1.1;color:var(--red-dark);font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .card p{margin:6px 0 0;font-size:16px}
+
+  .craft{
+    display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:center;
+    background:var(--gold);border:3px solid var(--black);box-shadow:8px 8px 0 var(--black);
+    padding:22px 26px;margin:36px 0 0;
+  }
+  .craft .big{font-size:clamp(36px,5vw,64px);color:var(--black);grid-row:span 2}
+  .craft p{margin:0;font-size:17px}
+  .craft .note{font-size:14px;color:#3d3528}
+  @media (max-width:760px){ .craft{grid-template-columns:1fr} .craft .big{grid-row:auto} }
+
+  .calc{margin:48px 0 0;border:3px solid var(--black);background:#fff;box-shadow:8px 8px 0 var(--red)}
+  .calc h2{
+    margin:0;padding:18px 24px;background:var(--black);color:var(--paper);
+    font:800 clamp(24px,3vw,34px)/1.1 Alegreya, Georgia, serif;
+  }
+  .calc-lead{margin:0;padding:16px 24px 0;font-size:17px}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:20px 24px 26px}
+  .calc-in{display:flex;flex-direction:column;gap:6px}
+  .calc-in label{font-weight:700}
+  .money{display:flex;align-items:stretch;border:2px solid var(--black);background:var(--paper)}
+  .money input{flex:1;border:0;background:transparent;padding:10px 12px;font:700 22px "Alegreya Sans", sans-serif;color:var(--black);width:100%;min-height:48px}
+  .money span{display:flex;align-items:center;padding:0 14px;border-left:2px solid var(--black);font-weight:700;font-size:20px;background:var(--gold)}
+  .money:focus-within{outline:3px solid var(--red);outline-offset:2px}
+  .money input:focus{outline:none}
+  .hint{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .calc-out{display:flex;flex-direction:column;gap:10px}
+  .res-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px dashed #b9ae9c}
+  .res-row b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+  .res-main{background:var(--red);color:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+  .res-label{font-size:16px}
+  .res-big{font:800 clamp(40px,5vw,60px)/1.05 Alegreya, Georgia, serif;font-variant-numeric:tabular-nums}
+  .res-small{font-size:18px;font-weight:700}
+  .res-note{font-size:14px;opacity:.85;margin-top:4px}
+  .verdict{margin:6px 0 0;padding:12px 16px;background:var(--gold);border:2px solid var(--black);font-weight:700;font-size:17px}
+  @media (max-width:760px){ .calc-grid{grid-template-columns:1fr} }
+
+  .danger{
+    background:var(--black);color:var(--paper);padding:20px 24px;margin:36px 0 0;
+    border-left:12px solid var(--red);font-size:18px;
+  }
+  .danger b{color:var(--gold)}
+
+  .help{
+    display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:clamp(20px,4vw,44px);align-items:center;
+    margin:56px 0 0;padding:clamp(22px,3vw,34px);background:#fff;
+    border:3px solid var(--black);box-shadow:8px 8px 0 var(--gold);
+  }
+  .help img{display:block;width:100%;height:auto}
+  .help h2{margin:0 0 10px;font:800 clamp(28px,3.4vw,42px)/1.1 Alegreya, Georgia, serif;color:var(--red)}
+  .help p{margin:0 0 22px;font-size:18px;max-width:60ch}
+  @media (max-width:640px){
+    .help{grid-template-columns:1fr;text-align:center}
+    .help img{max-width:180px;margin:0 auto}
+    .help p{margin-inline:auto}
+  }
+
+  .donate{
+    padding:14px 34px;border:3px solid var(--black);background:var(--gold);color:var(--black);
+    font:800 20px Alegreya, Georgia, serif;cursor:pointer;box-shadow:5px 5px 0 var(--black);
+    min-height:44px;
+  }
+  .donate:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--black)}
+  .donate:focus-visible,.modal button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+  footer{text-align:center;color:var(--muted);font-size:15px;padding:40px 0 48px}
+  footer p{margin:0}
+  footer a{color:var(--red);font-weight:700}
+
+  .overlay{position:fixed;inset:0;background:rgba(20,20,20,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+  .overlay.open{display:flex}
+  .modal{background:var(--paper);border:3px solid var(--black);box-shadow:8px 8px 0 var(--red);max-width:460px;width:100%;padding:28px;text-align:center}
+  .modal p{margin:0 0 10px;font-size:18px}
+  .pay{margin:12px 0 20px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:16px}
+  .pay dt{color:var(--muted)}
+  .pay dd{margin:0;font-weight:700;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .modal .copy{padding:4px 10px;min-height:32px;font-size:14px;background:var(--gold);color:var(--black);border-width:2px}
+  .pay .iban{font:700 17px ui-monospace, Menlo, Consolas, monospace}
+  .modal button{padding:10px 26px;min-height:44px;border:2px solid var(--black);background:var(--red);color:#fff;font:700 17px "Alegreya Sans", sans-serif;cursor:pointer}
+
+  @media (max-width:980px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr}
+    h1{text-align:center}
+    .answer{box-shadow:6px 6px 0 var(--black)}
+  }
+  @media (max-width:480px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="belt"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1>Palju rahvariideid saaks Jaan Tallinn osta?</h1>
+      <div class="answer">
+        <span class="num" id="sets">0</span>
+        <span class="unit">komplekti rahvariideid</span>
+      </div>
+    </div>
+    <div class="crowd" aria-hidden="true">
+      <svg id="crowd" preserveAspectRatio="xMinYMax slice">
+        <defs>
+          <g id="couple">
+            <circle cx="20" cy="14" r="8" fill="#f1d3b8"/>
+            <path d="M11 12 q9 -12 18 0 v-2 q-9 -10 -18 0z" fill="#fff"/>
+            <rect x="12" y="22" width="16" height="16" fill="#fff" stroke="#141414" stroke-width="1.5"/>
+            <path d="M8 38 h24 l4 44 h-32z" fill="#b3122a"/>
+            <path d="M12 38 v44 M17 38 v44 M23 38 v44 M28 38 v44" stroke="#141414" stroke-width="2"/>
+            <path d="M14 38 v44 M26 38 v44" stroke="#e0ac25" stroke-width="2"/>
+            <rect x="11" y="36" width="18" height="4" fill="#2f6b3a"/>
+            <circle cx="58" cy="16" r="8" fill="#f1d3b8"/>
+            <rect x="47" y="4" width="22" height="4" rx="1" fill="#141414"/>
+            <rect x="51" y="-2" width="14" height="8" fill="#141414"/>
+            <path d="M46 24 h24 v30 h-24z" fill="#141414"/>
+            <path d="M58 24 v30" stroke="#fff" stroke-width="2"/>
+            <rect x="46" y="44" width="24" height="5" fill="#b3122a"/>
+            <path d="M48 54 h9 v28 h-9z M59 54 h9 v28 h-9z" fill="#f7f2e8" stroke="#141414" stroke-width="1.5"/>
+          </g>
+        </defs>
+        <g id="row"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+<div class="belt"></div>
+
+<main class="wrap facts">
+  <div class="grid">
+    <div class="card">
+      <div class="big" id="price">–</div>
+      <p>maksab <b>üks komplekt</b> rahvariideid</p>
+    </div>
+    <div class="card">
+      <div class="big" id="pop">–</div>
+      <p>korda jõuaks riidesse panna <b>kogu Eesti</b></p>
+    </div>
+    <div class="card">
+      <div class="big" id="leftover">–</div>
+      <p>komplekti jääks <b>veel üle</b> – jagub ka soome hõimuvendadele</p>
+    </div>
+    <div class="card">
+      <div class="big" id="perSec">–</div>
+      <p>päeva kuluks ostmiseks, kui ta ostaks ööpäev läbi <b>ühe komplekti sekundis</b></p>
+    </div>
+  </div>
+
+  <div class="craft">
+    <div class="big" id="years">–</div>
+    <p>
+      kuluks <b>ühel käsitöömeistril</b> kõigi nende komplektide valmistamiseks,
+      kui ta töötaks <b>vahetpidamata</b> – 24 tundi ööpäevas, 365 päeva aastas,
+      magamata, söömata ja ühegi puhkepäevata.
+    </p>
+    <p class="note">Ühe naise komplekti peale kulub umbes 320 töötundi. Keskmiselt arvestasime ühe komplekti peale umbes 300 tundi.</p>
+  </div>
+
+  <section class="calc" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">Aga kui kaua läheks sinul?</h2>
+    <p class="calc-lead">Sisesta oma brutopalk ja vaata, kui kaua pead sina rahvariiete nimel rügama. Jaanil läks sellega alla sekundi.</p>
+    <div class="calc-grid">
+      <form class="calc-in" id="calcForm" novalidate>
+        <label for="gross">Brutopalk kuus</label>
+        <div class="money"><input id="gross" type="number" inputmode="decimal" min="0" step="10" value="2196"><span>€</span></div>
+        <p class="hint">Vaikimisi on Eesti keskmine brutopalk (III kv 2026). Arvutus on umbkaudne. Maksuamet, palun ära seda lehte loe.</p>
+      </form>
+      <div class="calc-out" id="calcOut" aria-live="polite">
+        <div class="res-row"><span>Kuu palgaga saad kätte</span><b id="net">–</b></div>
+        <div class="res-main">
+          <span class="res-label">Ühe komplekti rahvariiete ostmiseks pead töötama</span>
+          <span class="res-big" id="workDays">–</span>
+          <span class="res-small" id="workWeeks"></span>
+          <span class="res-note">…ja selle aja jooksul mitte midagi sööma.</span>
+        </div>
+        <div class="res-row"><span>Kõigi Jaani komplektide ostmiseks kuluks sul</span><b id="allTime">–</b></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="danger">
+    <b>Ohutase Eesti rahvakunstimeistritele:</b> erakordselt kõrge.
+    Kui Jaan peaks tellimuse esitama, on kirivööd, sõled ja seelikuriie
+    järgmiseks sajaks aastaks välja müüdud. Labavälk palub end järjekorras ette lasta.
+  </div>
+
+  <section class="help" id="aita" aria-labelledby="helpTitle">
+    <img src="assets/labavalk-logo.png" width="440" height="600" alt="Labavälk – umpa-umpa sisse, umpa-umpa välja">
+    <div>
+      <h2 id="helpTitle">Aita Labavälk riidesse!</h2>
+      <p>Labavälk on Tallinnas tegutsev segarahvatantsurühm, kes Miika Pihlaku juhendamisel juba kolmandat hooaega üheskoos jalga keerutab. Meil jagub hoogu, särtsu ja suuri unistusi – soovime endale valmistada autentsed Kullamaa meeste ja Läänemaa naiste rahvarõivad. Iga annetus aitab meil jõuda lähemale unistusele tantsida päris oma rahvarõivastes nii kodu- kui ka välismaal!</p>
+      <button class="donate" id="donate" type="button">Anneta</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Mitteametlik naljaleht, mis pole Jaan Tallinna ega Anthropicuga seotud.<br>
+  <a href="#aita">Labavälk on aga täiesti päris – ja vajab sinu abi!</a></p>
+</footer>
+<div class="belt"></div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalText">
+  <div class="modal">
+    <p id="modalText">Aitäh! Kanna annetus pangakontole:</p>
+    <dl class="pay">
+      <dt>Saaja</dt><dd><span id="payName"></span><button type="button" class="copy" data-copy="name">Kopeeri</button></dd>
+      <dt>IBAN</dt><dd><span class="iban" id="payIban"></span><button type="button" class="copy" data-copy="iban">Kopeeri</button></dd>
+      <dt>Selgitus</dt><dd id="payRef"></dd>
+    </dl>
+    <button type="button" id="close">Sulge</button>
+  </div>
+</div>
+
+<script>
+{
+  const PAYMENT = {
+    name: 'MTÜ Laba ja Välk',
+    iban: 'EE83 7700 7710 1238 2951',
+    ref: 'Annetus Labavälja rahvariieteks'
+  };
+
+  const STAKE_USD = 15.6e9;   // Forbes'i hinnang IPO hinnaga 83 $ aktsia kohta
+  const FX = 0.86;            // USD → EUR
+  const QUOTE_EUR = 70857.86, QUOTE_COSTUMES = 20;
+  const SET_EUR = QUOTE_EUR / QUOTE_COSTUMES;
+  const ESTONIA = 1370000;
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 0) => n.toLocaleString('et-EE', {maximumFractionDigits: d, minimumFractionDigits: d});
+
+  const sets = Math.floor(STAKE_USD * FX / SET_EUR);
+
+  $('price').textContent = fmt(Math.round(SET_EUR)) + ' €';
+  $('pop').textContent = fmt(sets / ESTONIA, 1);
+  $('leftover').textContent = fmt(sets - ESTONIA);
+  $('perSec').textContent = fmt(sets / 86400, 1);
+  const HOURS_PER_SET = 300, HOURS_PER_YEAR = 24 * 365;
+  const years = sets * HOURS_PER_SET / HOURS_PER_YEAR;
+  $('years').textContent = '≈ ' + fmt(Math.round(years / 1000) * 1000) + ' aastat';
+
+  // 2026: tulumaks 22%, maksuvaba tulu 700 €/kuu, töötuskindlustus 1,6%, II sammas 2%
+  const WORKDAYS_PER_MONTH = 21;
+  const span = (months) => {
+    if (months < 1) return fmt(Math.max(1, Math.round(months * 30.4))) + ' päeva';
+    if (months < 24) return fmt(months, 1) + ' kuud';
+    const y = months / 12;
+    return (y >= 1000 ? fmt(Math.round(y / 1000) * 1000) : fmt(y, y < 10 ? 1 : 0)) + ' aastat';
+  };
+  const verdicts = [
+    [5,   'Kas sa oled Jaan ise? Kui jah, siis palun vajuta all olevat nuppu.'],
+    [21,  'Uhke! Vähem kui kuuga oled rahvariietes ja valmis laulupeoks.'],
+    [45,  'Kuu-paar kõhutühjalt ja komplekt on sinu. Kirivöö võid ise kududa.'],
+    [90,  'Mõni kuu rügamist. Pastlad tuleks vist ise punuda, sukad saad vanaemalt.'],
+    [Infinity, 'Soovitame alustada ühest kirivööst ja vaadata, kuidas läheb.']
+  ];
+  const calc = () => {
+    const gross = parseFloat($('gross').value);
+    if (!(gross > 0)) {
+      ['net','workDays','workWeeks','allTime'].forEach(id => $(id).textContent = '–');
+      $('verdict').textContent = 'Sisesta palk. Isegi null eurot on rohkem kui tühi lahter.';
+      return;
+    }
+    const ui = gross * 0.016, pf = gross * 0.02;
+    const tax = Math.max(0, gross - ui - pf - 700) * 0.22;
+    const net = gross - ui - pf - tax;
+    const days = SET_EUR / (net / WORKDAYS_PER_MONTH);
+    const allYears = sets * SET_EUR / (net * 12);
+
+    $('net').textContent = fmt(net / SET_EUR * 100, 1) + '% komplektist';
+    $('workDays').textContent = fmt(Math.ceil(days)) + ' tööpäeva';
+    $('workWeeks').textContent = `ehk umbes ${fmt(days / 5, 1)} töönädalat (${span(days / WORKDAYS_PER_MONTH)})`;
+    $('allTime').textContent = fmt(allYears >= 1000 ? Math.round(allYears / 1000) * 1000 : Math.round(allYears)) + ' aastat';
+    $('verdict').textContent = verdicts.find(([max]) => days <= max)[1];
+  };
+  $('gross').addEventListener('input', calc);
+  $('calcForm').addEventListener('submit', e => e.preventDefault());
+  calc();
+
+  const svg = $('crowd'), row = $('row');
+  const drawCrowd = () => {
+    const W = svg.clientWidth || 1000, H = svg.clientHeight || 100;
+    const scale = H / 86, step = 84 * scale;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const n = Math.ceil(W / step) + 1;
+    row.innerHTML = Array.from({length: n}, (_, i) =>
+      `<use href="#couple" transform="translate(${i * step} ${3 * scale}) scale(${scale})"/>`).join('');
+  };
+  new ResizeObserver(drawCrowd).observe(svg);
+  drawCrowd();
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('sets').textContent = fmt(sets);
+  } else {
+    let shown = 0;
+    const tick = () => {
+      shown += (sets - shown) * 0.08;
+      if (sets - shown < 1) shown = sets;
+      $('sets').textContent = fmt(Math.round(shown));
+      if (shown !== sets) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  $('payName').textContent = PAYMENT.name;
+  $('payIban').textContent = PAYMENT.iban;
+  $('payRef').textContent = PAYMENT.ref;
+  const overlay = $('overlay');
+  const open = () => { overlay.classList.add('open'); $('close').focus(); };
+  const close = () => { overlay.classList.remove('open'); $('donate').focus(); };
+  $('donate').addEventListener('click', open);
+  $('close').addEventListener('click', close);
+  const copyValues = {name: PAYMENT.name, iban: PAYMENT.iban.replace(/\s/g, '')};
+  document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+    const text = copyValues[btn.dataset.copy];
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const t = Object.assign(document.createElement('textarea'), {value: text});
+      document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    btn.textContent = 'Kopeeritud!';
+    setTimeout(() => btn.textContent = 'Kopeeri', 1500);
+  }));
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+}
+</script>
+</body>
+</html>
