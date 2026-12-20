@@ -148,7 +148,48 @@
     h1{text-align:center}
     .answer{box-shadow:6px 6px 0 var(--black)}
   }
-  @media (max-width:480px){ .grid{grid-template-columns:1fr} }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding-inline:16px}
+    .hero{padding:28px 0 20px}
+    h1{font-size:clamp(28px,8.5vw,36px)}
+    .answer{box-shadow:5px 5px 0 var(--black);padding:18px 14px;margin-right:5px}
+    .num{font-size:clamp(44px,13.5vw,64px)}
+    .crowd{margin-top:22px;height:64px}
+    .facts{padding-top:28px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{padding:12px 12px 14px;box-shadow:4px 4px 0 var(--red)}
+    .card .big{font-size:clamp(20px,6.2vw,26px)}
+    .card p{font-size:14px;line-height:1.4}
+    .craft,.calc,.help{box-shadow:5px 5px 0 var(--black);margin-right:5px}
+    .calc{box-shadow:5px 5px 0 var(--red)}
+    .help{box-shadow:5px 5px 0 var(--gold)}
+    .craft{padding:16px 16px 18px;margin-top:24px;gap:8px}
+    .craft .big{font-size:clamp(30px,9vw,40px)}
+    .craft p{font-size:16px}
+    .calc{margin-top:32px}
+    .calc h2{padding:14px 16px}
+    .calc-lead{padding:14px 16px 0;font-size:16px}
+    .calc-grid{padding:16px 16px 20px;gap:20px}
+    .res-row{flex-direction:column;align-items:flex-start;gap:2px}
+    .res-row b{text-align:left}
+    .res-main{padding:16px}
+    .res-big{font-size:clamp(34px,10vw,44px)}
+    .verdict{font-size:16px}
+    .danger{margin-top:28px;padding:16px 16px 16px 18px;border-left-width:8px;font-size:16px}
+    .help{margin-top:36px;padding:22px 16px 24px;gap:16px}
+    .help img{max-width:150px}
+    .help h2{font-size:clamp(26px,7.5vw,32px)}
+    .help p{text-align:left;font-size:16px;margin-bottom:20px}
+    .donate{width:100%;max-width:320px}
+    footer{padding:32px 0 36px;font-size:14px}
+    .modal{padding:20px 16px}
+    .pay{grid-template-columns:1fr;gap:2px}
+    .pay dt{margin-top:8px}
+    .pay dt:first-child{margin-top:0}
+    .pay .iban{font-size:15px}
+  }
+  @media (max-width:340px){ .grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
