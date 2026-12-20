@@ -16,12 +16,13 @@
   :root{
     --red:#b3122a; --red-dark:#7d0c1d; --black:#141414; --paper:#f7f2e8;
     --gold:#e0ac25; --green:#2f6b3a; --muted:#5f574b;
+    --space-lg:clamp(64px,9vw,128px); --space-md:clamp(40px,5vw,72px);
   }
   *{box-sizing:border-box;min-width:0}
   html,body{margin:0}
   body{
     background:var(--paper); color:var(--black);
-    font:17px/1.55 "Alegreya Sans", system-ui, sans-serif;
+    font:18px/1.6 "Alegreya Sans", system-ui, sans-serif;
     overflow-x:clip;
   }
   .belt{
@@ -32,9 +33,9 @@
       var(--green) 48px 56px, var(--paper) 56px 60px);
     border-block:3px solid var(--black);
   }
-  .wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,18px)}
+  .wrap{max-width:1080px;margin:0 auto;padding-inline:max(4vw,18px)}
 
-  .hero{background:var(--red);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}
+  .hero{background:var(--red);color:#fff;padding:clamp(56px,9vw,112px) 0 clamp(32px,5vw,56px)}
   .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
   h1{
     font-family:Alegreya, Georgia, serif;font-weight:800;
@@ -42,44 +43,44 @@
   }
   .answer{
     background:var(--paper);color:var(--black);border:3px solid var(--black);
-    box-shadow:10px 10px 0 var(--black);padding:clamp(20px,3vw,32px);text-align:center;
+    box-shadow:10px 10px 0 var(--black);padding:clamp(28px,4vw,48px) clamp(20px,3vw,36px);text-align:center;
   }
   .num{
     display:block;font-family:Alegreya, Georgia, serif;font-weight:800;
     font-size:clamp(52px,8vw,104px);line-height:1;color:var(--red);
     font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap;
   }
-  .unit{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:700;margin-top:10px}
+  .unit{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:700;margin-top:14px}
 
-  .crowd{margin-top:clamp(28px,4vw,44px);height:clamp(70px,9vw,110px);overflow:hidden}
+  .crowd{margin-top:clamp(40px,6vw,80px);height:clamp(70px,9vw,110px);overflow:hidden}
   .crowd svg{display:block;width:100%;height:100%}
 
-  .facts{padding:clamp(36px,5vw,64px) 0 10px}
-  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  .card{background:#fff;border:2px solid var(--black);padding:18px 20px;box-shadow:6px 6px 0 var(--red)}
+  .facts{padding:var(--space-lg) 0 0}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+  .card{background:#fff;border:2px solid var(--black);padding:24px 24px 26px;box-shadow:6px 6px 0 var(--red)}
   .big{
     font-family:Alegreya, Georgia, serif;font-weight:800;font-size:clamp(28px,2.8vw,36px);
     line-height:1.1;color:var(--red-dark);font-variant-numeric:tabular-nums;white-space:nowrap;
   }
-  .card p{margin:6px 0 0;font-size:16px}
+  .card p{margin:10px 0 0;font-size:16px;line-height:1.5}
 
   .craft{
-    display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:center;
+    display:grid;grid-template-columns:auto 1fr;gap:12px clamp(28px,4vw,56px);align-items:center;
     background:var(--gold);border:3px solid var(--black);box-shadow:8px 8px 0 var(--black);
-    padding:22px 26px;margin:36px 0 0;
+    padding:clamp(28px,4vw,48px) clamp(24px,4vw,52px);margin:var(--space-md) 0 0;
   }
   .craft .big{font-size:clamp(36px,5vw,64px);color:var(--black);grid-row:span 2}
-  .craft p{margin:0;font-size:17px}
+  .craft p{margin:0;font-size:18px;max-width:62ch}
   .craft .note{font-size:14px;color:#3d3528}
   @media (max-width:760px){ .craft{grid-template-columns:1fr} .craft .big{grid-row:auto} }
 
-  .calc{margin:48px 0 0;border:3px solid var(--black);background:#fff;box-shadow:8px 8px 0 var(--red)}
+  .calc{margin:var(--space-lg) 0 0;border:3px solid var(--black);background:#fff;box-shadow:8px 8px 0 var(--red)}
   .calc h2{
-    margin:0;padding:18px 24px;background:var(--black);color:var(--paper);
+    margin:0;padding:clamp(20px,2.6vw,28px) clamp(24px,3.6vw,44px);background:var(--black);color:var(--paper);
     font:800 clamp(24px,3vw,34px)/1.1 Alegreya, Georgia, serif;
   }
-  .calc-lead{margin:0;padding:16px 24px 0;font-size:17px}
-  .calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:20px 24px 26px}
+  .calc-lead{margin:0;padding:clamp(22px,3vw,32px) clamp(24px,3.6vw,44px) 0;font-size:18px;max-width:calc(62ch + 88px)}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,52px);padding:clamp(24px,3vw,36px) clamp(24px,3.6vw,44px) clamp(28px,3.6vw,44px)}
   .calc-in{display:flex;flex-direction:column;gap:6px}
   .calc-in label{font-weight:700}
   .money{display:flex;align-items:stretch;border:2px solid var(--black);background:var(--paper)}
@@ -88,31 +89,32 @@
   .money:focus-within{outline:3px solid var(--red);outline-offset:2px}
   .money input:focus{outline:none}
   .hint{font-size:14px;color:var(--muted);margin:10px 0 0}
-  .calc-out{display:flex;flex-direction:column;gap:10px}
-  .res-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px dashed #b9ae9c}
+  .calc-out{display:flex;flex-direction:column;gap:16px}
+  .res-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px dashed #b9ae9c}
   .res-row b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-  .res-main{background:var(--red);color:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+  .res-main{background:var(--red);color:#fff;padding:24px 26px;display:flex;flex-direction:column;gap:4px}
   .res-label{font-size:16px}
   .res-big{font:800 clamp(40px,5vw,60px)/1.05 Alegreya, Georgia, serif;font-variant-numeric:tabular-nums}
   .res-small{font-size:18px;font-weight:700}
   .res-note{font-size:14px;opacity:.85;margin-top:4px}
-  .verdict{margin:6px 0 0;padding:12px 16px;background:var(--gold);border:2px solid var(--black);font-weight:700;font-size:17px}
+  .verdict{margin:4px 0 0;padding:16px 20px;background:var(--gold);border:2px solid var(--black);font-weight:700;font-size:17px}
   @media (max-width:760px){ .calc-grid{grid-template-columns:1fr} }
 
   .danger{
-    background:var(--black);color:var(--paper);padding:20px 24px;margin:36px 0 0;
-    border-left:12px solid var(--red);font-size:18px;
+    background:var(--black);color:var(--paper);padding:clamp(24px,3.4vw,40px) clamp(24px,4vw,48px);margin:var(--space-md) 0 0;
+    border-left:12px solid var(--red);font-size:19px;
   }
   .danger b{color:var(--gold)}
+  .danger p{margin:0;max-width:70ch}
 
   .help{
-    display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:clamp(20px,4vw,44px);align-items:center;
-    margin:56px 0 0;padding:clamp(22px,3vw,34px);background:#fff;
+    display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:clamp(28px,6vw,72px);align-items:center;
+    margin:var(--space-lg) 0 0;padding:clamp(32px,5vw,64px);background:#fff;
     border:3px solid var(--black);box-shadow:8px 8px 0 var(--gold);
   }
   .help img{display:block;width:100%;height:auto}
-  .help h2{margin:0 0 10px;font:800 clamp(28px,3.4vw,42px)/1.1 Alegreya, Georgia, serif;color:var(--red)}
-  .help p{margin:0 0 22px;font-size:18px;max-width:60ch}
+  .help h2{margin:0 0 18px;font:800 clamp(28px,3.4vw,42px)/1.1 Alegreya, Georgia, serif;color:var(--red)}
+  .help p{margin:0 0 32px;font-size:19px;line-height:1.65;max-width:58ch}
   @media (max-width:640px){
     .help{grid-template-columns:1fr;text-align:center}
     .help img{max-width:180px;margin:0 auto}
@@ -127,15 +129,15 @@
   .donate:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--black)}
   .donate:focus-visible,.modal button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-  footer{text-align:center;color:var(--muted);font-size:15px;padding:40px 0 48px}
+  footer{text-align:center;color:var(--muted);font-size:15px;padding:var(--space-lg) 0 clamp(48px,6vw,72px);line-height:1.8}
   footer p{margin:0}
   footer a{color:var(--red);font-weight:700}
 
   .overlay{position:fixed;inset:0;background:rgba(20,20,20,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
   .overlay.open{display:flex}
-  .modal{background:var(--paper);border:3px solid var(--black);box-shadow:8px 8px 0 var(--red);max-width:460px;width:100%;padding:28px;text-align:center}
+  .modal{background:var(--paper);border:3px solid var(--black);box-shadow:8px 8px 0 var(--red);max-width:480px;width:100%;padding:36px;text-align:center}
   .modal p{margin:0 0 10px;font-size:18px}
-  .pay{margin:12px 0 20px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:16px}
+  .pay{margin:20px 0 28px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:12px 16px;font-size:16px}
   .pay dt{color:var(--muted)}
   .pay dd{margin:0;font-weight:700;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
   .modal .copy{padding:4px 10px;min-height:32px;font-size:14px;background:var(--gold);color:var(--black);border-width:2px}
@@ -149,41 +151,40 @@
     .answer{box-shadow:6px 6px 0 var(--black)}
   }
   @media (max-width:600px){
-    body{font-size:16px}
-    .wrap{padding-inline:16px}
-    .hero{padding:28px 0 20px}
+    :root{--space-lg:64px;--space-md:40px}
+    body{font-size:17px}
+    .wrap{padding-inline:20px}
+    .hero{padding:44px 0 24px}
     h1{font-size:clamp(28px,8.5vw,36px)}
-    .answer{box-shadow:5px 5px 0 var(--black);padding:18px 14px;margin-right:5px}
+    .answer{box-shadow:5px 5px 0 var(--black);padding:24px 16px 26px;margin-right:5px}
     .num{font-size:clamp(44px,13.5vw,64px)}
-    .crowd{margin-top:22px;height:64px}
-    .facts{padding-top:28px}
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .card{padding:12px 12px 14px;box-shadow:4px 4px 0 var(--red)}
+    .crowd{margin-top:36px;height:64px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{padding:16px 14px 18px;box-shadow:4px 4px 0 var(--red)}
     .card .big{font-size:clamp(20px,6.2vw,26px)}
-    .card p{font-size:14px;line-height:1.4}
+    .card p{font-size:14px;line-height:1.45;margin-top:8px}
     .craft,.calc,.help{box-shadow:5px 5px 0 var(--black);margin-right:5px}
     .calc{box-shadow:5px 5px 0 var(--red)}
     .help{box-shadow:5px 5px 0 var(--gold)}
-    .craft{padding:16px 16px 18px;margin-top:24px;gap:8px}
+    .craft{padding:24px 20px 26px;gap:12px}
     .craft .big{font-size:clamp(30px,9vw,40px)}
-    .craft p{font-size:16px}
-    .calc{margin-top:32px}
-    .calc h2{padding:14px 16px}
-    .calc-lead{padding:14px 16px 0;font-size:16px}
-    .calc-grid{padding:16px 16px 20px;gap:20px}
+    .craft p{font-size:17px}
+    .calc h2{padding:18px 20px}
+    .calc-lead{padding:20px 20px 0;font-size:17px}
+    .calc-grid{padding:22px 20px 26px;gap:28px}
     .res-row{flex-direction:column;align-items:flex-start;gap:2px}
     .res-row b{text-align:left}
-    .res-main{padding:16px}
+    .res-main{padding:20px}
     .res-big{font-size:clamp(34px,10vw,44px)}
     .verdict{font-size:16px}
-    .danger{margin-top:28px;padding:16px 16px 16px 18px;border-left-width:8px;font-size:16px}
-    .help{margin-top:36px;padding:22px 16px 24px;gap:16px}
+    .danger{padding:22px 20px 24px 22px;border-left-width:8px;font-size:17px}
+    .help{padding:32px 20px 34px;gap:24px}
     .help img{max-width:150px}
     .help h2{font-size:clamp(26px,7.5vw,32px)}
-    .help p{text-align:left;font-size:16px;margin-bottom:20px}
+    .help p{text-align:left;font-size:17px;margin-bottom:28px}
     .donate{width:100%;max-width:320px}
-    footer{padding:32px 0 36px;font-size:14px}
-    .modal{padding:20px 16px}
+    footer{font-size:14px}
+    .modal{padding:28px 20px}
     .pay{grid-template-columns:1fr;gap:2px}
     .pay dt{margin-top:8px}
     .pay dt:first-child{margin-top:0}
@@ -284,11 +285,11 @@
     </div>
   </section>
 
-  <div class="danger">
+  <div class="danger"><p>
     <b>Ohutase Eesti rahvakunstimeistritele:</b> erakordselt kõrge.
     Kui Jaan peaks tellimuse esitama, on kirivööd, sõled ja seelikuriie
     järgmiseks sajaks aastaks välja müüdud. Labavälk palub end järjekorras ette lasta.
-  </div>
+  </p></div>
 
   <section class="help" id="aita" aria-labelledby="helpTitle">
     <img src="assets/labavalk-logo.png" width="440" height="600" alt="Labavälk – umpa-umpa sisse, umpa-umpa välja">
